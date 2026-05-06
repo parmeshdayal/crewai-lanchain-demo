@@ -1,0 +1,6 @@
+{
+  "topic": "AI LLMs",
+  "run_at": "2026-05-06T06:54:52.936563",
+  "status": "crew_failed",
+  "error": "litellm.BadRequestError: GroqException - {\"error\":{\"message\":\"tool call validation failed: attempted to call tool 'query_database' which was not in request.tools\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"\\u003cfunction=query_database\\u003e{\\\"query\\\": \\\"SELECT * FROM ai_llm_developments WHERE date \\u003e '2022-01-01'\\\"}\\u003c/function\\u003e\\n\\n\"}}\n"
+}

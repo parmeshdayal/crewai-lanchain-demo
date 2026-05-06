@@ -1,0 +1,82 @@
+# crewai-langchain-demo/src/crewai-langchain-demo/config/tasks.yaml
+
+research_task:
+  description: >
+    Research the topic: {topic}.
+
+    Steps:
+    1. Scrape relevant web pages using "Scrape Web Page" tool — start with https://news.ycombinator.com
+    2. Also scrape https://techcrunch.com for recent news on {topic}
+    3. Call any relevant APIs using "Call External API" tool if needed
+    4. Compile all findings into a detailed research brief
+
+    Current year is 2026. Focus on the most recent and relevant information.
+  expected_output: >
+    A detailed research brief with:
+    - Key findings (bullet points)
+    - Recent developments
+    - Important facts and statistics
+    - Sources used (URLs or knowledge base references)
+  agent: researcher
+  output_file: outputs/research.md
+
+email_task:
+  description: >
+    Search the inbox for emails related to: {topic}
+
+    Steps:
+    1. Use "Search Emails" tool to find emails about {topic}
+    2. If email search fails or returns nothing, note that no relevant emails were found
+    3. Summarize any important emails and action items found
+    4. Send a Slack notification to #general with the summary (if SLACK_WEBHOOK_URL is set)
+
+    If tools are not configured, simply report that and move on — do not fail.
+  expected_output: >
+    - Summary of relevant emails found (or note if none/tool not configured)
+    - Key action items identified
+    - Slack notification status
+  agent: email_manager
+
+data_task:
+  description: >
+    Gather and analyze data related to: {topic}
+
+    Steps:
+    1. If a file path is provided ({file_path}), read it using "Read File" tool and analyze it
+    2. If no file provided, summarize what data would be useful to collect for {topic}
+    3. Provide a structured data summary with any metrics or insights found
+
+    Focus on numbers, patterns, and anything useful for the final report.
+  expected_output: >
+    A data summary containing:
+    - File analysis results (if file provided)
+    - Key metrics or data points identified
+    - Recommendations for what data to track
+  agent: data_analyst
+
+reporting_task:
+  description: >
+    Create a comprehensive final report about: {topic}
+
+    Using the research findings, email insights, and data analysis provided:
+    1. Write a well-structured report with these sections:
+       - Executive Summary
+       - Research Findings
+       - Email & Communication Highlights
+       - Data Analysis Results
+       - Key Recommendations
+       - Next Steps
+
+    2. Send a Slack notification to #general that the report is ready.
+    3. Save the report to report.md
+
+    Make it professional, clear, and actionable.
+  expected_output: >
+    A complete professional report in markdown format with all sections filled,
+    plus Slack confirmation that the report notification was sent.
+  agent: reporting_analyst
+  output_file: report.md
+  context:
+    - research_task
+    - email_task
+    - data_task

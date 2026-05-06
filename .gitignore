@@ -1,0 +1,9 @@
+cat > .gitignore << 'EOF'
+crewai_env/
+venv/
+env/
+__pycache__/
+*.pyc
+*.so
+*.dylib
+EOF
